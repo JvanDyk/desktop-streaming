@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Desktop — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="center-page">
+
+  <div class="login-card">
+    <div class="login-header">
+      <svg class="login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="4" width="20" height="14" rx="2"/>
+        <path d="M8 20h8M12 18v2"/>
+      </svg>
+      <h1>Remote Desktop</h1>
+      <p class="subtitle">Enter your credentials to connect</p>
+    </div>
+
+    <form id="loginForm" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="serverUrl">Server URL</label>
+        <input
+          id="serverUrl"
+          type="url"
+          placeholder="https://xxxx.ngrok.io  or  http://localhost:3000"
+          required
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="hint">Your home PC's public address (ngrok, Cloudflare Tunnel, etc.)</span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-row">
+          <input
+            id="password"
+            type="password"
+            placeholder="Admin password"
+            required
+            autocomplete="current-password"
+          />
+          <button type="button" id="togglePw" class="icon-btn" title="Show / hide password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="errorMsg" class="error-msg hidden"></div>
+
+      <button type="submit" id="loginBtn" class="btn-primary">
+        <span id="btnText">Connect</span>
+        <span id="btnSpinner" class="spinner hidden"></span>
+      </button>
+    </form>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

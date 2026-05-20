@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Desktop — Viewer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="viewer-page">
+
+  <!-- ── Top bar ──────────────────────────────────────────────── -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText" class="status-label">Connecting…</span>
+    </div>
+
+    <div class="topbar-center">
+      <span class="stat-badge" title="Frames per second">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm.75 3.5v3.19l2.28 2.28-.53.53-2.5-2.5V4.5h.75Z"/></svg>
+        <span id="fpsDisplay">-- fps</span>
+      </span>
+      <span class="stat-badge" title="Round-trip latency">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 5.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5Zm0 5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5Z"/></svg>
+        <span id="latencyDisplay">-- ms</span>
+      </span>
+      <span class="stat-badge" id="resDisplay" title="Remote resolution">-- × --</span>
+    </div>
+
+    <div class="topbar-right">
+      <button id="fullscreenBtn" class="icon-btn" title="Toggle fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+      </button>
+      <button id="lockBtn" class="icon-btn" title="Toggle pointer lock (Esc to release)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="5" y="11" width="14" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+      </button>
+      <button id="disconnectBtn" class="icon-btn danger" title="Disconnect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Canvas ────────────────────────────────────────────────── -->
+  <main class="canvas-wrap" id="canvasWrap">
+    <canvas id="screen" tabindex="0"></canvas>
+
+    <!-- Overlay shown while connecting / reconnecting -->
+    <div class="overlay" id="overlay">
+      <div class="overlay-content">
+        <div class="spinner large"></div>
+        <p id="overlayMsg">Connecting…</p>
+        <button id="retryBtn" class="btn-primary hidden">Reconnect</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/viewer.js"></script>
+</body>
+</html>
